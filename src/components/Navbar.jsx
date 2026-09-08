@@ -1,137 +1,459 @@
-import { useState, useEffect } from "react";
-import { Menu, X, Compass } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import {
+    Bars3Icon,
+    XMarkIcon,
+    ChevronDownIcon,
+} from "@heroicons/react/24/outline";
 
 function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isExploreOpen, setIsExploreOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const location = useLocation();
 
-  const links = [
-    "home",
-    "about",
-    "services",
-    "destinations",
-    "packages",
-    "fleet",
-    "gallery",
-    "contact",
-  ];
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
 
-  return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-md shadow-sky-900/5"
-          : "bg-gradient-to-b from-sky-950/80 to-sky-900/40 backdrop-blur-sm"
-      }`}
-    >
-      <div className="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
+        handleScroll();
 
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2 group">
-          <span
-            className={`grid place-items-center w-9 h-9 rounded-full transition-colors ${
-              scrolled ? "bg-sky-600" : "bg-white/15 backdrop-blur-sm"
-            }`}
-          >
-            <Compass
-              size={18}
-              className={`transition-transform duration-500 group-hover:rotate-45 ${
-                scrolled ? "text-white" : "text-sky-100"
-              }`}
-            />
-          </span>
-          <h1
-            className={`text-xl font-bold tracking-tight transition-colors ${
-              scrolled ? "text-sky-900" : "text-white"
-            }`}
-          >
-            Pearlway
-            <span className={scrolled ? "text-sky-500" : "text-sky-300"}> Tours</span>
-          </h1>
-        </a>
+        window.addEventListener("scroll", handleScroll);
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-1">
-          {links.map((link) => (
-            <li key={link}>
-              <a
-                href={`#${link}`}
-                className={`relative px-4 py-2 text-sm font-medium capitalize rounded-full transition-colors group ${
-                  scrolled
-                    ? "text-sky-950 hover:text-sky-600"
-                    : "text-sky-50 hover:text-white"
-                }`}
-              >
-                {link}
-                <span
-                  className={`absolute left-4 right-4 -bottom-0.5 h-0.5 rounded-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
-                    scrolled ? "bg-sky-500" : "bg-sky-300"
-                  }`}
-                />
-              </a>
-            </li>
-          ))}
-          <li className="ml-3">
-            <a
-              href="#contact"
-              className={`text-sm font-semibold px-5 py-2 rounded-full shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 ${
-                scrolled
-                  ? "bg-sky-600 text-white hover:bg-sky-700"
-                  : "bg-white text-sky-900 hover:bg-sky-50"
-              }`}
-            >
-              Book now
-            </a>
-          </li>
-        </ul>
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
 
-        {/* Mobile Button */}
-        <button
-          className={`md:hidden grid place-items-center w-10 h-10 rounded-full transition-colors ${
-            scrolled ? "text-sky-900 hover:bg-sky-50" : "text-white hover:bg-white/10"
-          }`}
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
+    useEffect(() => {
+        setIsMobileMenuOpen(false);
+        setIsExploreOpen(false);
+    }, [location.pathname]);
+
+    const handleNavClick = () => {
+        setIsMobileMenuOpen(false);
+        setIsExploreOpen(false);
+    };
+
+    const scrollToSection = (id) => {
+        setIsMobileMenuOpen(false);
+        setIsExploreOpen(false);
+
+        if (location.pathname !== "/") {
+            window.location.href = `/#${id}`;
+            return;
+        }
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
+    };
+
+    const navLinkClass = (path) => {
+        const isActive = location.pathname === path;
+
+        return `
+            relative
+            py-2
+            text-sm
+            font-medium
+            transition-colors
+            duration-200
+            ${
+                isScrolled
+                    ? isActive
+                        ? "text-green-800"
+                        : "text-gray-700 hover:text-green-800"
+                    : isActive
+                        ? "text-white"
+                        : "text-white/90 hover:text-white"
+            }
+        `;
+    };
+
+    return (
+        <header
+            className={`
+                fixed
+                left-0
+                right-0
+                top-0
+                z-50
+                transition-all
+                duration-300
+                ${
+                    isScrolled
+                        ? "bg-white/95 shadow-md backdrop-blur-md"
+                        : "bg-transparent"
+                }
+            `}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+            <nav className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div className="flex h-20 items-center justify-between">
 
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        } bg-white border-t border-sky-100 shadow-lg`}
-      >
-        <div className="flex flex-col px-6 py-4">
-          {links.map((link) => (
-            <a
-              key={link}
-              href={`#${link}`}
-              className="py-3 text-sky-950 font-medium capitalize border-b border-sky-50 last:border-0 hover:text-sky-600 hover:pl-2 transition-all"
-              onClick={() => setOpen(false)}
+                    {/* =========================
+                        LOGO
+                    ========================== */}
+                    <Link
+                        to="/"
+                        onClick={handleNavClick}
+                        className="group flex items-center gap-3"
+                    >
+                        {/* Logo Icon */}
+                        <div
+                            className={`
+                                flex
+                                h-11
+                                w-11
+                                items-center
+                                justify-center
+                                rounded-full
+                                border
+                                transition-all
+                                duration-300
+                                ${
+                                    isScrolled
+                                        ? "border-green-700 bg-green-700 text-white"
+                                        : "border-white/70 bg-white/10 text-white backdrop-blur-sm"
+                                }
+                            `}
+                        >
+                            <span className="text-lg font-bold">
+                                P
+                            </span>
+                        </div>
+
+                        {/* Logo Text */}
+                        <div className="leading-none">
+                            <div
+                                className={`
+                                    text-xl
+                                    font-bold
+                                    tracking-[0.18em]
+                                    transition-colors
+                                    duration-300
+                                    ${
+                                        isScrolled
+                                            ? "text-gray-900"
+                                            : "text-white"
+                                    }
+                                `}
+                            >
+                                PEARLWAY
+                            </div>
+
+                            <div
+                                className={`
+                                    mt-1
+                                    text-[9px]
+                                    font-medium
+                                    tracking-[0.35em]
+                                    transition-colors
+                                    duration-300
+                                    ${
+                                        isScrolled
+                                            ? "text-green-700"
+                                            : "text-white/80"
+                                    }
+                                `}
+                            >
+                                SRI LANKA
+                            </div>
+                        </div>
+                    </Link>
+
+                    {/* =========================
+                        DESKTOP NAVIGATION
+                    ========================== */}
+                    <div className="hidden items-center gap-8 lg:flex">
+
+                        <Link
+                            to="/"
+                            className={navLinkClass("/")}
+                        >
+                            Home
+                        </Link>
+
+                        <Link
+                            to="/destinations"
+                            className={navLinkClass("/destinations")}
+                        >
+                            Destinations
+                        </Link>
+
+                        <Link
+                            to="/hotels"
+                            className={navLinkClass("/hotels")}
+                        >
+                            Hotels
+                        </Link>
+
+                        <Link
+                            to="/things-to-do"
+                            className={navLinkClass("/things-to-do")}
+                        >
+                            Things To Do
+                        </Link>
+
+                        <Link
+                            to="/tour-packages"
+                            className={navLinkClass("/tour-packages")}
+                        >
+                            Packages
+                        </Link>
+
+                        <Link
+                            to="/travel-guide"
+                            className={navLinkClass("/travel-guide")}
+                        >
+                            Travel Guide
+                        </Link>
+                    </div>
+
+                    {/* =========================
+                        DESKTOP CTA
+                    ========================== */}
+                    <div className="hidden lg:block">
+                        <Link
+                            to="/plan-your-trip"
+                            className={`
+                                inline-flex
+                                items-center
+                                justify-center
+                                rounded-full
+                                px-6
+                                py-3
+                                text-sm
+                                font-semibold
+                                transition-all
+                                duration-300
+                                ${
+                                    isScrolled
+                                        ? "bg-green-700 text-white shadow-sm hover:bg-green-800 hover:shadow-md"
+                                        : "bg-white text-green-800 shadow-lg hover:bg-green-50"
+                                }
+                            `}
+                        >
+                            Plan Your Trip
+                        </Link>
+                    </div>
+
+                    {/* =========================
+                        MOBILE MENU BUTTON
+                    ========================== */}
+                    <button
+                        type="button"
+                        onClick={() =>
+                            setIsMobileMenuOpen(!isMobileMenuOpen)
+                        }
+                        className={`
+                            flex
+                            h-11
+                            w-11
+                            items-center
+                            justify-center
+                            rounded-full
+                            transition-colors
+                            lg:hidden
+                            ${
+                                isScrolled
+                                    ? "text-gray-900 hover:bg-gray-100"
+                                    : "text-white hover:bg-white/10"
+                            }
+                        `}
+                        aria-label={
+                            isMobileMenuOpen
+                                ? "Close menu"
+                                : "Open menu"
+                        }
+                        aria-expanded={isMobileMenuOpen}
+                    >
+                        {isMobileMenuOpen ? (
+                            <XMarkIcon className="h-7 w-7" />
+                        ) : (
+                            <Bars3Icon className="h-7 w-7" />
+                        )}
+                    </button>
+                </div>
+            </nav>
+
+            {/* =========================
+                MOBILE NAVIGATION
+            ========================== */}
+            <div
+                className={`
+                    overflow-hidden
+                    border-t
+                    bg-white
+                    transition-all
+                    duration-300
+                    lg:hidden
+                    ${
+                        isMobileMenuOpen
+                            ? "max-h-[600px] opacity-100"
+                            : "max-h-0 opacity-0"
+                    }
+                    ${
+                        isScrolled
+                            ? "border-gray-100"
+                            : "border-gray-100"
+                    }
+                `}
             >
-              {link}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-4 text-center text-sm font-semibold px-5 py-3 rounded-full bg-sky-600 text-white hover:bg-sky-700 transition-colors"
-          >
-            Book now
-          </a>
-        </div>
-      </div>
-    </nav>
-  );
+                <div className="mx-auto max-w-7xl px-5 py-5 sm:px-6">
+
+                    <div className="flex flex-col gap-1">
+
+                        <Link
+                            to="/"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname === "/"
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Home
+                        </Link>
+
+                        <Link
+                            to="/destinations"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname.startsWith(
+                                        "/destinations"
+                                    )
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Destinations
+                        </Link>
+
+                        <Link
+                            to="/hotels"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname.startsWith(
+                                        "/hotels"
+                                    )
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Hotels
+                        </Link>
+
+                        <Link
+                            to="/things-to-do"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname.startsWith(
+                                        "/things-to-do"
+                                    )
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Things To Do
+                        </Link>
+
+                        <Link
+                            to="/tour-packages"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname.startsWith(
+                                        "/tour-packages"
+                                    )
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Tour Packages
+                        </Link>
+
+                        <Link
+                            to="/travel-guide"
+                            onClick={handleNavClick}
+                            className={`
+                                rounded-xl
+                                px-4
+                                py-3
+                                text-sm
+                                font-medium
+                                transition-colors
+                                ${
+                                    location.pathname.startsWith(
+                                        "/travel-guide"
+                                    )
+                                        ? "bg-green-50 text-green-800"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-green-800"
+                                }
+                            `}
+                        >
+                            Travel Guide
+                        </Link>
+
+                        {/* Mobile CTA */}
+                        <Link
+                            to="/plan-your-trip"
+                            onClick={handleNavClick}
+                            className="mt-3 flex items-center justify-center rounded-full bg-green-700 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-green-800"
+                        >
+                            Plan Your Trip
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </header>
+    );
 }
 
 export default Navbar;

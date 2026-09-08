@@ -1,99 +1,190 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import { MagnifyingGlassIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import heroImage from "../assets/images/hero/sri-lanka-ella.jpg";
 
 function Hero() {
-  return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-blue-950 pt-24 pb-16"
-    >
-      {/* Background photo, right-weighted so text has breathing room on the left */}
-      <div className="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
-          alt="Sri Lanka coastline"
-          className="h-full w-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-950/80 to-blue-950/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-transparent to-transparent" />
-      </div>
+    return (
+        <section className="relative min-h-screen overflow-hidden">
 
-      <div className="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center w-full">
-        {/* Left: copy */}
-        <div className="text-left">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.15em] text-blue-200 uppercase backdrop-blur-sm mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-            Pearl of the Indian Ocean
-          </span>
+            {/* =========================
+                BACKGROUND IMAGE
+            ========================== */}
+           <div className="absolute inset-0">
+    <img
+        src={heroImage}
+        alt="Scenic mountain landscape in Ella, Sri Lanka"
+        className="h-full w-full object-cover"
+    />
 
-          <h1 className="text-5xl md:text-6xl font-serif font-bold text-white leading-[1.05] mb-6">
-            Explore Sri Lanka,
-            <br />
-            <span className="text-blue-300">without the guesswork</span>
-          </h1>
+    {/* Dark Overlay */}
+    <div className="absolute inset-0 bg-black/40" />
 
-          <p className="text-blue-100 text-lg max-w-md mb-8 leading-relaxed">
-            Private tours, airport transfers, and custom itineraries — safe,
-            comfortable, and built around how you actually want to travel.
-          </p>
+    {/* Bottom Gradient */}
+    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+</div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-400"
-            >
-              Book Your Tour
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a
-            
-              href="#destinations"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              See Destinations
-            </a>
-          </div>
-        </div>
+            {/* =========================
+                HERO CONTENT
+            ========================== */}
+            <div className="relative z-10 flex min-h-screen items-center">
 
-        {/* Right: floating stat card, anchors the photo without covering it entirely */}
-        <div className="hidden md:flex justify-end">
-          <div className="w-64 rounded-3xl bg-white/95 backdrop-blur-sm p-6 shadow-2xl shadow-blue-950/40">
-            <p className="text-xs font-semibold tracking-[0.2em] text-blue-500 uppercase mb-4">
-              Trusted since 2013
-            </p>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-blue-50 pb-3">
-                <span className="text-sm text-slate-500">Happy Travelers</span>
-                <span className="text-lg font-bold text-blue-950">8,500+</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-blue-50 pb-3">
-                <span className="text-sm text-slate-500">Destinations</span>
-                <span className="text-lg font-bold text-blue-950">40+</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-500">Rating</span>
-                <span className="flex items-center gap-1 text-lg font-bold text-blue-950">
-                  4.9
-                  <svg viewBox="0 0 20 20" className="h-4 w-4 text-blue-400" fill="currentColor">
-                    <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1 1 5.8L10 14.9l-5.21 2.74 1-5.8-4.21-4.1 5.82-.85z" />
-                  </svg>
-                </span>
-              </div>
+                <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-6 lg:px-8">
+
+                    <div className="max-w-3xl">
+
+                        {/* Small Label */}
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 backdrop-blur-md">
+                            <span className="h-2 w-2 rounded-full bg-yellow-400" />
+
+                            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white sm:text-sm">
+                                Discover Sri Lanka
+                            </span>
+                        </div>
+
+                        {/* Main Heading */}
+                        <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                            Your journey through
+                            <span className="mt-2 block text-yellow-300">
+                                the Pearl of the Indian Ocean
+                            </span>
+                        </h1>
+
+                        {/* Description */}
+                        <p className="mt-6 max-w-2xl text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
+                            Explore breathtaking beaches, ancient cities,
+                            misty mountains, incredible wildlife and
+                            unforgettable experiences across Sri Lanka.
+                        </p>
+
+                        {/* =========================
+                            BUTTONS
+                        ========================== */}
+                        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+                            <Link
+                                to="/destinations"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-green-700 px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-green-800 hover:shadow-xl"
+                            >
+                                Explore Destinations
+
+                                <ArrowRightIcon className="h-5 w-5" />
+                            </Link>
+
+                            <Link
+                                to="/plan-your-trip"
+                                className="inline-flex items-center justify-center rounded-full border border-white/50 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-green-800"
+                            >
+                                Plan Your Trip
+                            </Link>
+
+                        </div>
+
+                    </div>
+
+                    {/* =========================
+                        SEARCH BOX
+                    ========================== */}
+                    <div className="mt-12 max-w-4xl">
+
+                        <div className="rounded-2xl border border-white/20 bg-white/95 p-2 shadow-2xl backdrop-blur-md">
+
+                            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+
+                                {/* Search Icon */}
+                                <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50 sm:flex">
+                                    <MagnifyingGlassIcon className="h-6 w-6 text-green-700" />
+                                </div>
+
+                                {/* Search Input */}
+                                <div className="flex-1 px-3 py-2 sm:px-2">
+                                    <label
+                                        htmlFor="destination-search"
+                                        className="block text-xs font-medium text-gray-500"
+                                    >
+                                        Where do you want to go?
+                                    </label>
+
+                                    <input
+                                        id="destination-search"
+                                        type="text"
+                                        placeholder="Search destinations, hotels or experiences..."
+                                        className="mt-1 w-full border-0 bg-transparent p-0 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:ring-0"
+                                    />
+                                </div>
+
+                                {/* Search Button */}
+                                <button
+                                    type="button"
+                                    className="flex h-12 items-center justify-center rounded-xl bg-green-700 px-7 text-sm font-semibold text-white transition-colors duration-300 hover:bg-green-800"
+                                >
+                                    Search
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* =========================
+                        QUICK DESTINATIONS
+                    ========================== */}
+                    <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+
+                        <span className="mr-1 text-white/70">
+                            Popular:
+                        </span>
+
+                        <Link
+                            to="/destinations/ella"
+                            className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-white backdrop-blur-sm transition hover:bg-white hover:text-green-800"
+                        >
+                            Ella
+                        </Link>
+
+                        <Link
+                            to="/destinations/sigiriya"
+                            className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-white backdrop-blur-sm transition hover:bg-white hover:text-green-800"
+                        >
+                            Sigiriya
+                        </Link>
+
+                        <Link
+                            to="/destinations/galle"
+                            className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-white backdrop-blur-sm transition hover:bg-white hover:text-green-800"
+                        >
+                            Galle
+                        </Link>
+
+                        <Link
+                            to="/destinations/mirissa"
+                            className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-white backdrop-blur-sm transition hover:bg-white hover:text-green-800"
+                        >
+                            Mirissa
+                        </Link>
+
+                    </div>
+
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Scroll cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-blue-200">
-        <span className="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
-        <svg viewBox="0 0 24 24" className="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-    </section>
-  );
+            {/* =========================
+                SCROLL INDICATOR
+            ========================== */}
+            <div className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center text-white/70 sm:flex">
+
+                <span className="mb-2 text-[10px] font-medium uppercase tracking-[0.25em]">
+                    Explore
+                </span>
+
+                <div className="flex h-9 w-6 items-start justify-center rounded-full border border-white/50 p-1">
+                    <span className="h-2 w-1 rounded-full bg-white animate-bounce" />
+                </div>
+
+            </div>
+
+        </section>
+    );
 }
 
 export default Hero;

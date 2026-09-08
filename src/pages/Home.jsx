@@ -1,39 +1,41 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import About from "../components/About";
-import Services from "../components/Services";
-import Destinations from "../components/Destinations";
-import Packages from "../components/Packages";
-import Fleet from "../components/Fleet";
-import Gallery from "../components/Gallery";
-import Testimonials from "../components/Testimonials";
-import BookingForm from "../components/BookingForm";
-import Contact from "../components/Contact";
+import PopularDestinations from "../components/PopularDestinations";
+import ThingsToDo from "../components/ThingsToDo";
+import FeaturedHotels from "../components/FeaturedHotels";
+import TourPackages from "../components/TourPackages";
+import SriLankaMap from "../components/SriLankaMap";
+import WhySriLanka from "../components/WhySriLanka";
+import TravelGuide from "../components/TravelGuide";
 import Footer from "../components/Footer";
 
 function Home() {
-  return (
-    <>
-      <Navbar />
+    return (
+        <>
+            <Navbar />
 
-      {/* scroll-mt-24 offsets each section below the fixed navbar height,
-          so clicking a nav link doesn't hide the section title behind it */}
-      <div className="[&>section]:scroll-mt-20">
-        <Hero />
-        <About />
-        <Services />
-        <Destinations />
-        <Packages />
-        <Fleet />
-        <Gallery />
-        <Testimonials />
-        <BookingForm />
-        <Contact />
-      </div>
+            <main>
+                <Hero />
 
-      <Footer />
-    </>
-  );
+                <PopularDestinations />
+
+                <ThingsToDo />
+
+                <FeaturedHotels />
+
+                <TourPackages />
+
+                <SriLankaMap />
+
+                <WhySriLanka />
+
+                <TravelGuide />
+
+            </main>
+
+            <Footer />
+        </>
+    );
 }
 
 export default Home;
